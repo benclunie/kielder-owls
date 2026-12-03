@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173d36">
+<meta name="description" content="Manage a Kielder Forest clearing through six years of field vole cycles and discover how tawny owls respond.">
+<title>Kielder Owls · A woodland ecology game</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-inner">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><canvas id="owl-mark" width="34" height="34"></canvas></div><div><h1>Kielder Owls</h1><p>Woodland ecology game</p></div></div>
+    <nav aria-label="Game guides"><button type="button" class="nav-btn" data-guide="play"><span data-icon="help"></span>How to play</button><button type="button" class="nav-btn" data-guide="ecology"><span data-icon="book"></span>Field guide</button></nav>
+  </div>
+</header>
+<main class="shell">
+  <noscript><p class="no-js">Turn on JavaScript in your browser to play Kielder Owls.</p></noscript>
+  <aside class="hud" aria-label="Mission and woodland status">
+      <div class="goal"><div class="kicker"><span data-icon="flag"></span>Your mission</div><h2>Keep 33 owl territories occupied.</h2><p>Reach the target at the year 7 spring census.</p></div>
+      <div class="readout"><div class="num-line"><span>Occupied territories</span><b id="territories">30</b></div><div class="meter" role="presentation"><i id="meter-fill"></i><i class="target-rule"></i></div><div class="meter-note"><span id="census-label">Spring census · Year 1</span><span>Goal 33</span></div></div>
+      <div class="credit-box"><div class="num-line"><span>Habitat credits</span><b id="credits">4</b></div><div class="credit-tokens" id="tokens" aria-hidden="true"></div><p class="hud-note">One credit protects one season.</p></div>
+  </aside>
+  <nav class="jump-links" aria-label="Jump within the game"><a href="#woodland-turn">Season decision</a><a href="#population-watch">Voles and owls</a></nav>
+  <div class="layout">
+    <section id="woodland-turn" class="gameboard" aria-label="Woodland and seasonal decisions">
+      <div class="scenery">
+        <canvas id="woodland" role="img" aria-label="Illustrated forest clearing with a tawny owl and field voles"></canvas>
+        <div class="season-plate"><span class="season-icon" id="season-icon" aria-hidden="true"></span><div><span id="year-label">Year 1 of 6</span><strong id="season-label">Spring</strong></div></div>
+        <div class="scene-location"><span data-icon="pin"></span>Kielder Forest, Northumberland</div>
+      </div>
+      <div class="decision" id="decision" aria-live="polite" aria-atomic="false">
+        <div id="decision-kicker" class="kicker"></div>
+        <h2 id="decision-title" tabindex="-1">Protect the clearing?</h2>
+        <p id="decision-copy"></p>
+        <div class="choices" id="choices"></div>
+        <div id="context-action"></div>
+      </div>
+      <div class="board-log">
+      <div class="calendar-box"><h3>Your decisions</h3><div class="calendar" id="calendar" aria-label="Season progress"></div><div class="calendar-key"><span><i class="cell done"></i> Played</span><span><i class="cell protected"></i> Protected</span></div></div>
+      <button class="journal-link" id="open-journal" type="button"><span data-icon="chart"></span>Field notebook</button>
+      </div>
+    </section>
+    <section id="population-watch" tabindex="-1" aria-label="Vole and owl populations over time">
+      <div id="population-graph"></div>
+      <a class="return-turn" href="#woodland-turn">Back to season decision</a>
+    </section>
+  </div>
+  <div class="underbar"><span id="phase-note"></span><button id="reset" type="button" class="text-btn"><span data-icon="reset"></span>Start again</button></div>
+</main>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="modal-top"><div><div class="kicker" id="panel-kicker">Kielder Owls</div><h2 id="panel-title">Field guide</h2></div><button class="close" id="close-panel" aria-label="Close" type="button"><span data-icon="close"></span></button></div>
+  <div class="modal-body" id="panel-body"></div>
+</dialog>
+<script src="model.js"></script>
+<script src="woodland.js"></script>
+<script src="journal.js"></script>
+<script src="populations.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
